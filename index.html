@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DangMinhDemoWebKey - VIP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #050505; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; color: #fff; overflow: hidden; }
+        .container { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); border: 2px solid #00f2fe; padding: 40px 20px; border-radius: 20px; width: 90%; max-width: 400px; text-align: center; box-shadow: 0 0 30px rgba(0, 242, 254, 0.4); }
+        h1 { color: #00f2fe; text-shadow: 0 0 10px #00f2fe; margin-bottom: 20px; text-transform: uppercase; }
+        .btn { background: linear-gradient(45deg, #00f2fe, #4facfe); color: white; padding: 15px; border: none; border-radius: 12px; font-size: 18px; font-weight: bold; width: 100%; cursor: pointer; transition: 0.3s; }
+        .btn:hover { transform: scale(1.05); box-shadow: 0 0 20px #00f2fe; }
+        .key-display { background: #000; border: 2px dashed #00ff88; padding: 20px; color: #00ff88; font-size: 22px; font-family: monospace; margin: 20px 0; border-radius: 10px; }
+        #screen-result { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Get Key VIP</h1>
+    <div id="screen-get">
+        <p style="margin-bottom: 20px; color: #ccc;">Nhấn để tạo link và nhận key sau 1 giây!</p>
+        <button class="btn" onclick="startRedirect()">
+            <i class="fa-solid fa-bolt"></i> BẤM TẠO KEY
+        </button>
+    </div>
+
+    <div id="screen-result">
+        <div style="color: #00ff88; font-weight: bold; font-size: 20px;">THÀNH CÔNG!</div>
+        <div class="key-display">DminhDemoV1</div>
+        <button class="btn" onclick="copyKey()" style="background: #00ff88; color: #000;">COPY KEY</button>
+    </div>
+</div>
+
+<script>
+    const API_TOKEN = '686743fd8988f25f2e355b6c'; //
+    const MY_URL = window.location.origin + window.location.pathname;
+
+    // Kiểm tra trạng thái quay về từ Link4m
+    if (new URLSearchParams(window.location.search).get('status') === 'success') {
+        document.getElementById('screen-get').style.display = 'none';
+        document.getElementById('screen-result').style.display = 'block';
+        
+        // Hiệu ứng pháo hoa rực rỡ
+        var end = Date.now() + (2 * 1000);
+        (function frame() {
+            confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#00f2fe', '#ff00de'] });
+            confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#00f2fe', '#ff00de'] });
+            if (Date.now() < end) requestAnimationFrame(frame);
+        }());
+    }
+
+    function startRedirect() {
+        const btn = document.querySelector('.btn');
+        btn.innerHTML = 'ĐANG CHUYỂN TIẾP...';
+        
+        // Tạo link đích quay lại trang hiện tại kèm tham số success
+        const target = encodeURIComponent(MY_URL + "?status=success");
+        
+        // Chuyển hướng ngay lập tức để Link4m tự xử lý
+        setTimeout(() => {
+            window.location.href = `https://link4m.co/api-shorten/v2?api=${API_TOKEN}&url=${target}`;
+        }, 500); // Đợi 0.5s để mượt mà hơn
+    }
+
+    function copyKey() {
+        navigator.clipboard.writeText("DminhDemoV1").then(() => alert("Đã copy key!"));
+    }
+</script>
+</body>
+</html>
+  
